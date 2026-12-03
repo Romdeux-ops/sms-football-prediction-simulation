@@ -1,0 +1,8 @@
+categorie,oui,non,non trouvé,non applicable,vide
+Accuracy,33,17,0,0,0
+Brier score,6,44,0,0,0
+Log-loss,7,43,0,0,0
+RPS,6,44,0,0,0
+Kolmogorov-Smirnov,1,49,0,0,0
+Autres métriques,41,8,1,0,0
+Calibration,6,44,0,0,0

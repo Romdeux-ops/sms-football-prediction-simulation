@@ -1,0 +1,15 @@
+num,requete,champ,filtre,date,resultats,fichier_bibtex
+1,soccer poisson,titre,aucun,2026-11-22,2,bibtex/q_soccer_poisson_2026-11-22.bib
+2,football poisson,titre,aucun,2026-11-22,2,bibtex/q_football_poisson_2026-11-22.bib
+3,soccer markov,titre,aucun,2026-11-22,13,bibtex/q_soccer_markov_2026-11-22.bib
+4,football markov,titre,aucun,2026-11-22,8,bibtex/q_football_markov_2026-11-22.bib
+5,soccer machine learning,titre,aucun,2026-11-22,50,bibtex/q_soccer_machine_learning_2026-11-22.bib
+6,football machine learning,titre,aucun,2026-11-22,61,bibtex/q_football_machine_learning_2026-11-22.bib
+7,soccer deep learning,titre,aucun,2026-11-22,50,bibtex/q_soccer_deep_learning_2026-11-22.bib
+8,football deep learning,titre,aucun,2026-11-22,31,bibtex/q_football_deep_learning_2026-11-22.bib
+9,soccer neural network,titre,aucun,2026-11-22,44,bibtex/q_soccer_neural_network_2026-11-22.bib
+10,football neural network,titre,aucun,2026-11-22,26,bibtex/q_football_neural_network_2026-11-22.bib
+11,soccer gradient boosting,titre,aucun,2026-11-22,1,bibtex/q_soccer_gradient_boosting_2026-11-22.bib
+12,football gradient boosting,titre,aucun,2026-11-22,1,bibtex/q_football_gradient_boosting_2026-11-22.bib
+13,soccer random forest,titre,aucun,2026-11-22,0,aucun (0 résultat)
+14,football random forest,titre,aucun,2026-11-22,2,bibtex/q_football_random_forest_2026-11-22.bib

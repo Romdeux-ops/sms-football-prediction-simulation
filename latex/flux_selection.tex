@@ -1,0 +1,60 @@
+% Diagramme de flux de la sélection (SMS, 02/12/2026).
+% À inclure dans une figure avec \input{flux_selection}.
+% Préambule requis :
+%   \usepackage{tikz}
+%   \usetikzlibrary{positioning,arrows.meta,calc,babel}
+% (la bibliothèque babel évite le conflit entre babel-french et les « ; » et « : » de TikZ).
+% Sources des chiffres : onglets « Effectifs » de Liste_tracee_dblp_02-12-2026_v3.xlsx
+% et de Snowballing_iteration1_v10_03-12-2026.xlsx, extraction v13.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  etape/.style={draw, rounded corners=2pt, align=center, text width=4.3cm, minimum height=0.9cm, inner sep=3pt},
+  excl/.style={draw, dashed, align=left, text width=3.9cm, inner sep=3pt, font=\scriptsize},
+  final/.style={draw, very thick, rounded corners=2pt, align=center, text width=9.6cm, inner sep=4pt},
+  fleche/.style={-{Stealth[length=2mm]}},
+  node distance=0.45cm
+]
+% ---------- dblp (colonne de gauche) ----------
+\node[etape] (d0) {\textbf{dblp}, 14 requêtes, champ titre\\(22/11/2026)\\$n = 291$};
+\node[etape, below=of d0] (d1) {Fusion des notices identiques\\$n = 285$};
+\node[etape, below=of d1] (d2) {Passe 0, doublons (E7)\\$n = 266$};
+\node[etape, below=of d2] (d3) {Passe 1, métadonnées\\$n = 228$};
+\node[etape, below=of d3] (d4) {Passe 2, titre et résumé\\$n = 41$};
+\node[etape, below=of d4] (d5) {Passe 3, texte intégral\\(révisée le 28/11, D183 revu le 02/12)\\$n = 11$};
+
+\node[excl, left=0.4cm of d2] (x2) {Exclus E7 : 19};
+\node[excl, left=0.4cm of d3] (x3) {Exclus : 38};
+\node[excl, left=0.4cm of d4] (x4) {Exclus : 179\\(I1 159, E1 19, E4 1)\\En attente N = 2 : 7\\Étude secondaire : 1};
+\node[excl, left=0.4cm of d5] (x5) {Exclus : 30\\(E6 17, E2 8, I1 3,\\E4 1, I5 1)};
+
+\foreach \a/\b in {d0/d1,d1/d2,d2/d3,d3/d4,d4/d5} \draw[fleche] (\a) -- (\b);
+\foreach \a/\b in {d2/x2,d3/x3,d4/x4,d5/x5} \draw[fleche] (\a) -- (\b);
+
+% ---------- snowballing (colonne de droite) ----------
+\node[etape] (s0) at (6.2,0) {\textbf{Snowballing}, itération 1\\(OpenAlex, 28/11/2026)\\12 sources (10 inclus dblp,\\Bunker 2025, Moya 2025)};
+\node[etape, below=of s0, text width=4.3cm] (s1) {Passes 1 et 2\\407 notices nouvelles $\rightarrow$ 55\\186 reprises (Bunker, Van Roy) $\rightarrow$ 46\\18 notices citées par D187 $\rightarrow$ 3};
+\node[etape, below=of s1] (s2) {Passe 3, texte intégral\\$n = 104 \rightarrow 30$};
+
+\node[excl, right=0.4cm of s1] (y1) {Nouvelles : 326 exclues,\\15 en attente, 11 secondaires\\Reprises (dont 17 notices dblp\\déjà tranchées) : 119 exclues,\\18 en attente, 2 secondaires\\D187 : 13 exclues, 2 en attente};
+\node[excl, right=0.4cm of s2] (y2) {Exclus : 73\\(E6 28, E2 23, I1 15, E9 7)\\Étude secondaire : 1};
+
+\draw[fleche] (s0) -- (s1);
+\draw[fleche] (s1) -- (s2);
+\draw[fleche] (s1) -- (y1);
+\draw[fleche] (s2) -- (y2);
+\draw[fleche, dashed] (d5.east) -| ($(d5.east)!0.5!(s0.west|-d5.east)$) |- (s0.west);
+
+% ---------- passe 4 ----------
+\node[etape, text width=5.6cm] (p4) at ($(d5.south -| 3.1,0) + (0,-1.3)$) {\textbf{Passe 4}, exception de date N = 2\\(01-02/12/2026)\\39 notices en attente\\(7 dblp, 32 snowballing)\\12 exclues E5, 27 lues en texte intégral\\$\rightarrow$ 7 incluses (D251 et 6 du snowballing)};
+\node[excl, below=0.3cm of p4, text width=5.6cm, align=center] (z4) {Exclus en texte intégral : 20\\(E6 14, E2 5, E1 1)};
+\draw[fleche] (p4) -- (z4);
+
+% ---------- corpus ----------
+\node[final, text width=11.6cm] (f) at ($(z4.south) + (0,-1.1)$) {\textbf{Corpus final : 50 études primaires}\\dblp 12 (11 + D251), snowballing 36 (30 + 6)\\hors classeurs 2 (Wheatcroft 2021, Coz 2026)\\S378 exclu E2 à l'extraction (02/12/2026)};
+\coordinate (a) at ($(d5.south)+(-1.2,0)$);
+\coordinate (b) at ($(s2.south)+(1.2,0)$);
+\coordinate (c) at ($(p4.east)+(0.6,0)$);
+\draw[fleche] (a) -- (a |- f.north);
+\draw[fleche] (b) -- (b |- f.north);
+\draw[fleche] (p4.east) -- (c) -- (c |- f.north);
+\end{tikzpicture}
