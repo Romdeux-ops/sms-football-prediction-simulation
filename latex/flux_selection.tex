@@ -1,4 +1,4 @@
-% Diagramme de flux de la sélection (SMS, 02/12/2026).
+% Diagramme de flux de la sélection (SMS, 02/12/2026 ; mise en page et libellés sans deux-points le 05/12/2026).
 % À inclure dans une figure avec \input{flux_selection}.
 % Préambule requis :
 %   \usepackage{tikz}
@@ -22,10 +22,10 @@
 \node[etape, below=of d3] (d4) {Passe 2, titre et résumé\\$n = 41$};
 \node[etape, below=of d4] (d5) {Passe 3, texte intégral\\(révisée le 28/11, D183 revu le 02/12)\\$n = 11$};
 
-\node[excl, left=0.4cm of d2] (x2) {Exclus E7 : 19};
-\node[excl, left=0.4cm of d3] (x3) {Exclus : 38};
-\node[excl, left=0.4cm of d4] (x4) {Exclus : 179\\(I1 159, E1 19, E4 1)\\En attente N = 2 : 7\\Étude secondaire : 1};
-\node[excl, left=0.4cm of d5] (x5) {Exclus : 30\\(E6 17, E2 8, I1 3,\\E4 1, I5 1)};
+\node[excl, left=0.4cm of d2] (x2) {19 exclus (E7)};
+\node[excl, left=0.4cm of d3] (x3) {38 exclus};
+\node[excl, left=0.4cm of d4] (x4) {179 exclus\\(I1 159, E1 19, E4 1)\\7 en attente N = 2\\1 étude secondaire};
+\node[excl, left=0.4cm of d5] (x5) {30 exclus\\(E6 17, E2 8, I1 3,\\E4 1, I5 1)};
 
 \foreach \a/\b in {d0/d1,d1/d2,d2/d3,d3/d4,d4/d5} \draw[fleche] (\a) -- (\b);
 \foreach \a/\b in {d2/x2,d3/x3,d4/x4,d5/x5} \draw[fleche] (\a) -- (\b);
@@ -35,8 +35,8 @@
 \node[etape, below=of s0, text width=4.3cm] (s1) {Passes 1 et 2\\407 notices nouvelles $\rightarrow$ 55\\186 reprises (Bunker, Van Roy) $\rightarrow$ 46\\18 notices citées par D187 $\rightarrow$ 3};
 \node[etape, below=of s1] (s2) {Passe 3, texte intégral\\$n = 104 \rightarrow 30$};
 
-\node[excl, right=0.4cm of s1] (y1) {Nouvelles : 326 exclues,\\15 en attente, 11 secondaires\\Reprises (dont 17 notices dblp\\déjà tranchées) : 119 exclues,\\18 en attente, 2 secondaires\\D187 : 13 exclues, 2 en attente};
-\node[excl, right=0.4cm of s2] (y2) {Exclus : 73\\(E6 28, E2 23, I1 15, E9 7)\\Étude secondaire : 1};
+\node[excl, right=0.4cm of s1] (y1) {Nouvelles, 326 exclues,\\15 en attente, 11 secondaires\\Reprises (dont 17 notices dblp\\déjà tranchées), 119 exclues,\\18 en attente, 2 secondaires\\D187, 13 exclues, 2 en attente};
+\node[excl, right=0.4cm of s2] (y2) {73 exclus\\(E6 28, E2 23, I1 15, E9 7)\\1 étude secondaire};
 
 \draw[fleche] (s0) -- (s1);
 \draw[fleche] (s1) -- (s2);
@@ -45,12 +45,12 @@
 \draw[fleche, dashed] (d5.east) -| ($(d5.east)!0.5!(s0.west|-d5.east)$) |- (s0.west);
 
 % ---------- passe 4 ----------
-\node[etape, text width=5.6cm] (p4) at ($(d5.south -| 3.1,0) + (0,-1.3)$) {\textbf{Passe 4}, exception de date N = 2\\(01-02/12/2026)\\39 notices en attente\\(7 dblp, 32 snowballing)\\12 exclues E5, 27 lues en texte intégral\\$\rightarrow$ 7 incluses (D251 et 6 du snowballing)};
-\node[excl, below=0.3cm of p4, text width=5.6cm, align=center] (z4) {Exclus en texte intégral : 20\\(E6 14, E2 5, E1 1)};
+\node[etape, text width=5.6cm, anchor=north] (p4) at ($(d5.south -| 3.1,0) + (0,-0.6)$) {\textbf{Passe 4}, exception de date N = 2\\(01-02/12/2026)\\39 notices en attente\\(7 dblp, 32 snowballing)\\12 exclues E5, 27 lues en texte intégral\\$\rightarrow$ 7 incluses (D251 et 6 du snowballing)};
+\node[excl, below=0.3cm of p4, text width=5.6cm, align=center] (z4) {20 exclus en texte intégral\\(E6 14, E2 5, E1 1)};
 \draw[fleche] (p4) -- (z4);
 
 % ---------- corpus ----------
-\node[final, text width=11.6cm] (f) at ($(z4.south) + (0,-1.1)$) {\textbf{Corpus final : 50 études primaires}\\dblp 12 (11 + D251), snowballing 36 (30 + 6)\\hors classeurs 2 (Wheatcroft 2021, Coz 2026)\\S378 exclu E2 à l'extraction (02/12/2026)};
+\node[final, text width=11.6cm] (f) at ($(z4.south) + (0,-1.1)$) {\textbf{Corpus final, 50 études primaires}\\dblp 12 (11 + D251), snowballing 36 (30 + 6)\\hors classeurs 2 (Wheatcroft 2021, Coz 2026)\\S378 exclu E2 à l'extraction (02/12/2026)};
 \coordinate (a) at ($(d5.south)+(-1.2,0)$);
 \coordinate (b) at ($(s2.south)+(1.2,0)$);
 \coordinate (c) at ($(p4.east)+(0.6,0)$);
