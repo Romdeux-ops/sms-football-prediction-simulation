@@ -199,7 +199,7 @@ def bulles(matrice, lignes, colonnes, chemin, n):
     ax.tick_params(which="both", length=0)
     ax.set_title(f"Familles de modèles × paramètres d'entrée (n = {n})", color=TEXTE,
                  fontsize=11, loc="left")
-    fig.text(0.01, 0.01, "Une étude peut apparaître dans plusieurs cases ; un hybride compte dans chaque famille.",
+    fig.text(0.01, 0.01, "Une étude peut apparaître dans plusieurs cases. Un hybride compte dans chaque famille.",
              color=TEXTE_2, fontsize=8)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     for ext in ("pdf", "png"):
@@ -223,7 +223,7 @@ def main(classeur, sortie):
     ecrire_csv(E / "sq1_annees.csv", [{"annee": a, "etudes": annees.get(a, 0)} for a in plage])
     barres([str(a) for a in plage], [annees.get(a, 0) for a in plage], "Études par année de publication",
            F / "sq1_annees", n, rotation=45,
-           note="Avant 2016 : études gardées par l'exception N = 2 (critère I4).")
+           note="Les études antérieures à 2016 ont été gardées par l'exception N = 2 (critère I4).")
 
     # SQ1 type de forum, type d'article, forums
     types = Counter(e["SQ1 Type de forum"] for e in etudes)
@@ -237,7 +237,7 @@ def main(classeur, sortie):
     if rec:
         barres([k for k, _ in rec], [v for _, v in rec], "Forums avec au moins 2 études",
                F / "sq1_forums_recurrents", n, horizontal=True,
-               note=f"{len(forums)} forums distincts ; {sum(1 for v in forums.values() if v == 1)} n'apparaissent qu'une fois.")
+               note=f"{len(forums)} forums distincts, dont {sum(1 for v in forums.values() if v == 1)} n'apparaissent qu'une fois.")
 
     # SQ2 familles et hybrides
     d = decompte(etudes, FAMILLES)
@@ -279,7 +279,7 @@ def main(classeur, sortie):
     ecrire_csv(E / "sq5_groupes_autres_metriques.csv",
                [{"groupe": g, "etudes": groupes.get(g, 0)} for g in GROUPES_AUTRES])
     lignes_fig = [(r["categorie"], r["oui"]) for r in d if r["categorie"] not in ("Autres métriques", "Calibration")]
-    lignes_fig += [("Autres : divers" if g == "Autre" else f"Autres : {g.lower()}", groupes.get(g, 0)) for g in GROUPES_AUTRES]
+    lignes_fig += [("Autres (divers)" if g == "Autre" else f"Autres ({g.lower()})", groupes.get(g, 0)) for g in GROUPES_AUTRES]
     cal = [r for r in d if r["categorie"] == "Calibration"][0]["oui"]
     principale = Counter(str(e["Métrique principale"]) for e in etudes)
     ecrire_csv(E / "sq5_metrique_principale.csv",
@@ -295,7 +295,7 @@ def main(classeur, sortie):
               "non trouvé": 0, "non applicable": 0, "vide": 0})
     ecrire_csv(E / "sq6_sorties.csv", d)
     barres([l for _, l in SORTIES], [r["oui"] for r in d[:3]], "Type de sortie évaluée (SQ6)", F / "sq6_sorties", n,
-           note=f"Sortie cochée si présentée et évaluée. Aucune sortie cochée : {', '.join(aucune) or 'aucune étude'}.")
+           note=f"Sortie cochée si présentée et évaluée. Aucune sortie cochée pour {', '.join(aucune) or 'aucune étude'}.")
 
     # Compétitions
     d = decompte(etudes, COMPETITIONS)
